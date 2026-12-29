@@ -183,6 +183,11 @@ class Product extends Model
             return null;
         }
 
+        // Older records may contain an absolute URL from the development server.
+        if (preg_match('~^(?:https?:)?//(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?(/.*)$~i', $this->image, $matches)) {
+            return rtrim(config('app.url'), '/').$matches[1];
+        }
+
         if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://') || str_starts_with($this->image, '/')) {
             return $this->image;
         }

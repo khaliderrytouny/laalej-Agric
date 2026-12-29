@@ -1,3 +1,4 @@
+import { storageUrl } from '../services/urls'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   CheckCircle2,
@@ -30,7 +31,6 @@ const PAYMENT_LABELS = Object.fromEntries(
   PAYMENT_METHODS.map((method) => [method.value, method.label])
 )
 
-const API_STORAGE_URL = 'http://127.0.0.1:8000/storage/'
 
 const createIdempotencyKey = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
@@ -103,9 +103,7 @@ const getImageUrl = (product) => {
 
   if (!value) return ''
 
-  if (/^https?:\/\//i.test(value)) return value
-
-  return `${API_STORAGE_URL}${String(value).replace(/^\/+/, '')}`
+  return storageUrl(value)
 }
 
 const escapeHtml = (value) =>

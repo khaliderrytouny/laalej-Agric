@@ -1,3 +1,4 @@
+import { storageUrl } from '../services/urls'
 
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -36,13 +37,10 @@ import api, {
 } from '../services/api'
 import './ProductDetails.css'
 
-const API_STORAGE_URL = 'http://127.0.0.1:8000/storage/'
 
 function getImageUrl(image) {
   if (!image || typeof image !== 'string') return ''
-  if (/^https?:\/\//i.test(image)) return image
-
-  return `${API_STORAGE_URL}${image.replace(/^\/+/, '')}`
+  return storageUrl(image)
 }
 
 function formatPrice(value) {

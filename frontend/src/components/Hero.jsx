@@ -1,3 +1,4 @@
+import { storageUrl } from '../services/urls'
 
 import { Link } from 'react-router-dom'
 
@@ -10,15 +11,15 @@ import BestSellers from './BestSellers'
 const heroProducts = [
   {
     name: 'Pneu Michelin',
-    image: 'http://127.0.0.1:8000/storage/products/pneu-michelin.png',
+    image: storageUrl('products/pneu-michelin.png'),
   },
   {
     name: 'Pompe Irritec',
-    image: 'http://127.0.0.1:8000/storage/products/pompe-irritec.png',
+    image: storageUrl('products/pompe-irritec.png'),
   },
   {
     name: 'Roulement SKF',
-    image: 'http://127.0.0.1:8000/storage/products/roulement-skf.png',
+    image: storageUrl('products/roulement-skf.png'),
   },
 ]
 

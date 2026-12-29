@@ -1,3 +1,4 @@
+import { storageUrl } from '../services/urls'
 
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -855,13 +856,7 @@ function ClientDashboard() {
       null
 
     if (!image) return null
-    if (/^https?:\/\//i.test(image)) return image
-
-    const cleanPath = String(image)
-      .replace(/^\/+/, '')
-      .replace(/^storage\//, '')
-
-    return `http://127.0.0.1:8000/storage/${cleanPath}`
+    return storageUrl(image)
   }
 
   // --------------------------------------------------
